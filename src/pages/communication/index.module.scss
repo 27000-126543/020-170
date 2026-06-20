@@ -1,0 +1,197 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $page-padding;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #F0F9FF 0%, $color-bg-page 100%);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+  padding-top: $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-info;
+  margin-bottom: $spacing-sm;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.questionCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.questionHeader {
+  padding: $spacing-lg;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.questionContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.questionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+  margin-bottom: $spacing-xs;
+}
+
+.questionDesc {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.expandIcon {
+  font-size: 32rpx;
+  color: $color-text-tertiary;
+  transition: transform $transition-base;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+
+  .expanded & {
+    transform: rotate(180deg);
+  }
+}
+
+.stepContainer {
+  padding: 0 $spacing-lg $spacing-lg;
+  border-top: 1rpx solid $color-divider;
+}
+
+.stepItem {
+  margin-top: $spacing-lg;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.stepHeader {
+  padding: $spacing-md $spacing-lg;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-md;
+
+  &.comfort {
+    background-color: #E6FFFB;
+    color: #00A896;
+  }
+
+  &.explain {
+    background-color: #FFF7E6;
+    color: #D48806;
+  }
+
+  &.suggest {
+    background-color: #E6F4FF;
+    color: #165DFF;
+  }
+}
+
+.stepIcon {
+  font-size: 28rpx;
+}
+
+.stepContent {
+  padding: $spacing-lg;
+  background-color: $color-bg-hover;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: $line-height-loose;
+}
+
+.copyStepBtn {
+  @include button-reset;
+  margin-top: $spacing-md;
+  width: 100%;
+  height: $button-height-sm;
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-button;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+
+  &:active {
+    opacity: 0.8;
+    background-color: $color-bg-hover;
+  }
+}
+
+.copyAllBtn {
+  @include button-reset;
+  margin-top: $spacing-lg;
+  width: 100%;
+  height: $button-height-md;
+  background: linear-gradient(135deg, $color-info 0%, #5AA9C7 100%);
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-button;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(126, 200, 227, 0.35);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.stepTag {
+  display: inline-block;
+  padding: 2rpx $spacing-sm;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  margin-right: $spacing-sm;
+
+  &.comfort {
+    background-color: #E6FFFB;
+    color: #00A896;
+  }
+
+  &.explain {
+    background-color: #FFF7E6;
+    color: #D48806;
+  }
+
+  &.suggest {
+    background-color: #E6F4FF;
+    color: #165DFF;
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: $spacing-xl * 2;
+  color: $color-text-tertiary;
+  font-size: $font-size-md;
+}
+
+.emptyIcon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-md;
+  opacity: 0.5;
+}

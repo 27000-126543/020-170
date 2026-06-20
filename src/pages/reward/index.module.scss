@@ -1,0 +1,396 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $page-padding;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #FFFAF0 0%, $color-bg-page 100%);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+  padding-top: $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-warning;
+  margin-bottom: $spacing-sm;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.formSection {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+  box-shadow: $shadow-card;
+}
+
+.inputLabel {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: block;
+}
+
+.nameInput {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 $spacing-lg;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  background-color: $color-bg-page;
+  box-sizing: border-box;
+  margin-bottom: $spacing-lg;
+
+  &:focus {
+    border-color: $color-warning;
+    background-color: $color-bg-card;
+  }
+}
+
+.ageGroupOptions {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.ageOption {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-md;
+  background-color: $color-bg-page;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-button;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &.active {
+    background: linear-gradient(135deg, $color-warning 0%, #FF9A2E 100%);
+    border-color: $color-warning;
+    color: $color-text-white;
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.stepSection {
+  margin-bottom: $spacing-xl;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .selectedCount {
+    font-size: $font-size-sm;
+    color: $color-warning;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.stepGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.stepCard {
+  width: calc(50% - #{$spacing-sm});
+  padding: $spacing-lg;
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+  border: 2rpx solid $color-border;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-sizing: border-box;
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &.selected {
+    border-color: $color-warning;
+    background: linear-gradient(135deg, rgba(255, 125, 0, 0.08) 0%, rgba(255, 154, 46, 0.05) 100%);
+    box-shadow: 0 4rpx 16rpx rgba(255, 125, 0, 0.15);
+  }
+}
+
+.stepIcon {
+  font-size: 48rpx;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+
+  .selected & {
+    background-color: rgba(255, 125, 0, 0.15);
+  }
+}
+
+.stepName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-tight;
+  flex: 1;
+  min-width: 0;
+}
+
+.checkBox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: $radius-xs;
+  border: 3rpx solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all $transition-base;
+
+  .selected & {
+    background-color: $color-warning;
+    border-color: $color-warning;
+
+    &::after {
+      content: '✓';
+      color: $color-text-white;
+      font-size: 24rpx;
+      font-weight: $font-weight-bold;
+    }
+  }
+}
+
+.generateBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-warning 0%, #FF9A2E 100%);
+  color: $color-text-white;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-button;
+  box-shadow: 0 8rpx 24rpx rgba(255, 125, 0, 0.35);
+  border: none;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    background: $color-text-disabled;
+    box-shadow: none;
+  }
+}
+
+.resultSection {
+  margin-top: $spacing-xl;
+}
+
+.badgeCard {
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFF0E6 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  text-align: center;
+  margin-bottom: $spacing-xl;
+  border: 2rpx solid #FFE4B5;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '✨';
+    position: absolute;
+    top: 20rpx;
+    left: 40rpx;
+    font-size: 40rpx;
+    opacity: 0.3;
+  }
+
+  &::after {
+    content: '✨';
+    position: absolute;
+    bottom: 20rpx;
+    right: 40rpx;
+    font-size: 40rpx;
+    opacity: 0.3;
+  }
+}
+
+.badgeIcon {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: $radius-round;
+  margin: 0 auto $spacing-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+}
+
+.badgeName {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.badgeDesc {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.praiseCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.praiseLabel {
+  font-size: $font-size-sm;
+  color: $color-warning;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-md;
+  display: inline-block;
+  padding: 4rpx $spacing-md;
+  background-color: #FFF7E6;
+  border-radius: $radius-round;
+}
+
+.praiseText {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  line-height: $line-height-loose;
+  font-weight: $font-weight-medium;
+}
+
+.encouragementCard {
+  background: linear-gradient(135deg, #F0F9FF 0%, #E6F4FF 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+  border: 2rpx solid #BFDCFF;
+}
+
+.encouragementLabel {
+  font-size: $font-size-sm;
+  color: $color-info;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-md;
+  display: inline-block;
+  padding: 4rpx $spacing-md;
+  background-color: $color-bg-card;
+  border-radius: $radius-round;
+}
+
+.encouragementText {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: $line-height-loose;
+}
+
+.stepsSummary {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.summaryLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-md;
+}
+
+.stepTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.stepTag {
+  padding: 8rpx $spacing-md;
+  background-color: #FFF7E6;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  color: $color-warning;
+  font-weight: $font-weight-medium;
+}
+
+.copyBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-md;
+  background: linear-gradient(135deg, $color-warning 0%, #FF9A2E 100%);
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-button;
+  margin-bottom: $spacing-md;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(255, 125, 0, 0.25);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.resetBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-md;
+  background-color: $color-bg-card;
+  border: 2rpx solid $color-warning;
+  color: $color-warning;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-button;
+
+  &:active {
+    opacity: 0.8;
+    background-color: #FFF7E6;
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: $spacing-xl * 2;
+  color: $color-text-tertiary;
+  font-size: $font-size-md;
+}
+
+.emptyIcon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-md;
+  opacity: 0.5;
+}

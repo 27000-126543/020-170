@@ -1,0 +1,70 @@
+@use '@/styles/variables.scss' as *;
+
+.speechCard {
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  background-color: $color-bg-card;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.realName {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  background-color: $color-tag-bg;
+  padding: 4rpx $spacing-sm;
+  border-radius: $radius-sm;
+}
+
+.funName {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  background: linear-gradient(135deg, $color-bg-hover 0%, $color-bg-secondary 100%);
+  border-radius: $radius-md;
+  text-align: center;
+}
+
+.description {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+}
+
+.copyBtn {
+  @include button-reset;
+  margin-top: $spacing-md;
+  width: 100%;
+  height: $button-height-sm;
+  background-color: $color-bg-secondary;
+  border-radius: $radius-button;
+  color: $color-info;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border: none;
+
+  &:active {
+    opacity: 0.8;
+    background-color: rgba(126, 200, 227, 0.2);
+  }
+}
